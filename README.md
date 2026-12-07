@@ -18,7 +18,7 @@ tunnel hostname. Cloudflare Access authentication is intentionally not used.
 
 | Feature | What it does | Status |
 |---|---|---|
-| **Join a public tunnel** | Open **Cloudflare Tunnels** in Multiplayer, link a public hostname, then use the copied local address for its server entry. Only one hostname is linked at a time. | 🚧 |
+| **Join a public tunnel** | Open **Cloudflare Tunnels** in Multiplayer, link a public hostname, then use the copied local address for its server entry. Only one hostname is linked at a time. | ✅ |
 | **Host a quick tunnel** | Share the world you opened to LAN through a free `trycloudflare.com` address, with no Cloudflare account, and give that address to friends. | 🚧 |
 
 **Joining works with both kinds of public tunnel:**

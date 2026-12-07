@@ -10,5 +10,5 @@ Rules:
 - A committed graphify-out/graph.json is rewritten whole on every build, so a large diff to it in a pull request is expected. Do not flag it as churn or suggest skipping the graph rebuild or its hooks.
 
 ## Release branches
-- Keep documentation-only changes on `main`; do not merge or push them to `build`. This includes `README.md`, `docs/`, and Graphify outputs or documentation.
-- Sync `build` only for code or build changes that need a release workflow run. If a change is documentation-only, leave `build` untouched.
+- Keep `main` and `build` synchronized, including `README.md`, `docs/`, and Graphify files.
+- The build workflow should run only when mod or build inputs change. Sync documentation-only changes to `build` without triggering a release build.

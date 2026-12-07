@@ -8,6 +8,10 @@
 //! - `bridge`: the local port, forwarded over an unauthenticated WebSocket
 use mod_api::{self, ClientHost, Hooks};
 
+#[cfg(not(target_arch = "wasm32"))]
+mod bridge;
+#[cfg(target_arch = "wasm32")]
+#[path = "bridge_wasm.rs"]
 mod bridge;
 mod detect;
 mod tunnels;

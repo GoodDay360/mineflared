@@ -1,7 +1,7 @@
 # Mineflared
 
-Mineflared is an **experimental client-side networking mod** for Horizon. It currently provides a local
-TCP-to-WebSocket bridge for joining a Minecraft server through a hostname you enter.
+Mineflared is a **client-side networking mod** for Horizon. It provides a local TCP-to-WebSocket bridge
+for joining a Minecraft server through a hostname you enter.
 
 **It does not create or host Cloudflare Tunnels.** It does not expose your Minecraft world, generate a
 `trycloudflare.com` address, or manage the tunnel owner's Cloudflare account.
@@ -49,7 +49,7 @@ with or endorsed by Cloudflare, Mojang, or Microsoft.
 
 ## Current feature status
 
-- **Join through the bridge:** implemented, but experimental and not a substitute for Cloudflare's
+- **Join through the bridge:** implemented, but not a substitute for Cloudflare's
   documented TCP client.
 - **Host/share a world through a tunnel:** not implemented.
 
@@ -58,7 +58,7 @@ with or endorsed by Cloudflare, Mojang, or Microsoft.
 - [Horizon](https://gitlab.com/horizon-rust/horizon), or a launcher built from it such as
   [Easy Horizon](https://github.com/GoodDay360/easy-horizon), with native mods allowed
   (`--trust-native-code`, revocable in **Settings > Storage**).
-- A hostname and remote service that are compatible with this experimental WebSocket bridge, plus
+- A hostname and remote service that are compatible with this WebSocket bridge, plus
   permission to connect to them. Cloudflare's documented TCP route requires its client software.
 - Game build pinned in `horizon-mod.toml` (`[native] horizon`): Horizon `f1bb66f` (Minecraft 26.3).
 

@@ -1,9 +1,9 @@
 # Builds the mod's .hmod package and uploads it to a draft GitHub release.
 #
-# Runs only on a push to the `build` branch (e.g. `git push origin main:build`): unit tests,
-# `cargo horizon-mod check`, `cargo horizon-mod build`, `cargo horizon-mod check <file>` on the
-# built file (as the registry's bot does), then the package uploaded to the draft
-# release `v<version>` (`version` in horizon-mod.toml), with its SHA-256 for the registry entry.
+# Runs on pushes to the `build` branch that change mod/build inputs: unit tests, `cargo horizon-mod
+# check`, `cargo horizon-mod build`, `cargo horizon-mod check <file>` on the built file (as the
+# registry's bot does), then the package uploaded to the draft release `v<version>` (`version` in
+# horizon-mod.toml), with its SHA-256 for the registry entry. Documentation-only pushes are skipped.
 # Each push replaces the draft's files and moves it to the new commit. Publish the draft by hand
 # when it's ready; a published release is never changed: once `v<version>` is published, a build
 # checks the published file too and uploads nothing (bump the version for a new release).
@@ -16,6 +16,13 @@ name: Build mod
 on:
   push:
     branches: [build]
+    paths:
+      - Cargo.toml
+      - Cargo.lock
+      - horizon-mod.toml
+      - build.sh
+      - src/**
+      - scripts/**
 
 permissions:
   contents: write

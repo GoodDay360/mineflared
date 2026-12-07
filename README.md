@@ -7,9 +7,16 @@ a **public Cloudflare Tunnel**, without installing `cloudflared` or logging in t
 > **Status: in development.** This README describes what the mod is built to do and the limits it keeps to.
 > Features are marked ✅ when they work in the current version and 🚧 while they are being built.
 
-> [!IMPORTANT]
-> Mineflared is an unofficial, independent mod. It is not made by, affiliated with or endorsed by Cloudflare,
-> Mojang or Microsoft. "Cloudflare" and "Cloudflare Tunnel" are named only to say which service the mod connects to.
+## Screenshots
+
+The button appears in Multiplayer, and the tunnel screen shows the copied local server address.
+The hostname and port in the second screenshot are examples; yours will differ.
+
+![Cloudflare Tunnels button in the Multiplayer screen](docs/screenshots/multiplayer-button.png)
+
+![Tunnel screen showing a linked example hostname and local server address](docs/screenshots/tunnel-linked.png)
+
+## What the mod does
 
 ## What it does
 

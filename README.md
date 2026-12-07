@@ -6,6 +6,15 @@ TCP-to-WebSocket bridge for joining a Minecraft server through a hostname you en
 **It does not create or host Cloudflare Tunnels.** It does not expose your Minecraft world, generate a
 `trycloudflare.com` address, or manage the tunnel owner's Cloudflare account.
 
+## Screenshots
+
+The button appears in Multiplayer, and the tunnel screen shows the copied local server address.
+The hostname and port in the second screenshot are examples; yours will differ.
+
+![Cloudflare Tunnels button in the Multiplayer screen](docs/screenshots/multiplayer-button.png)
+
+![Tunnel screen showing a linked example hostname and local server address](docs/screenshots/tunnel-linked.png)
+
 ## What the mod does
 
 When you link a hostname in the Multiplayer **Cloudflare Tunnels** screen, Mineflared:

@@ -60,7 +60,7 @@ with or endorsed by Cloudflare, Mojang, or Microsoft.
   (`--trust-native-code`, revocable in **Settings > Storage**).
 - A hostname and remote service that are compatible with this WebSocket bridge, plus
   permission to connect to them. Cloudflare's documented TCP route requires its client software.
-- Game build pinned in `horizon-mod.toml` (`[native] horizon`): Horizon `f1bb66f` (Minecraft 26.3).
+- Game build pinned in `horizon-mod.toml` (`[native] horizon`): Horizon `11cd443` (Dec 6 build, Minecraft 26.3).
 
 ## Building
 

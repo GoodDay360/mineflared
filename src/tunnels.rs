@@ -23,12 +23,12 @@ pub struct Tunnel {
     pub port: u16,
 }
 
-pub struct Config {
+pub struct TunnelConfig {
     pub hosts: Vec<Tunnel>,
     pub active_host: Option<String>,
 }
 
-pub fn load() -> Config {
+pub fn load() -> TunnelConfig {
     let path = Path::new(FILE);
     match std::fs::read_to_string(path) {
         Ok(text) => parse_config(&text),
@@ -40,7 +40,7 @@ pub fn load() -> Config {
     }
 }
 
-pub fn parse_config(text: &str) -> Config {
+pub fn parse_config(text: &str) -> TunnelConfig {
     let hosts = parse(text);
     let has_active_marker = text
         .lines()
@@ -54,7 +54,7 @@ pub fn parse_config(text: &str) -> Config {
     } else {
         hosts.first().map(|tunnel| tunnel.host.clone())
     };
-    Config { hosts, active_host }
+    TunnelConfig { hosts, active_host }
 }
 
 pub fn parse(text: &str) -> Vec<Tunnel> {

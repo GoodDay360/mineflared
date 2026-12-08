@@ -1,17 +1,17 @@
 # Graph Report - mineflared  (2026-12-08)
 
 ## Corpus Check
-- 17 files · ~7,975 words
+- 17 files · ~7,995 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 2 file(s) not represented in the graph (top: (none) 1, .toml 1)
 
 ## Summary
-- 240 nodes · 419 edges · 16 communities (9 shown, 7 thin omitted)
+- 241 nodes · 420 edges · 16 communities (9 shown, 7 thin omitted)
 - Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 14 edges (avg confidence: 0.76)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `3a246cb2`
+- Built from commit: `7a860adc`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -40,10 +40,10 @@
 4. `row_action_at()` - 12 edges
 5. `key_pressed()` - 10 edges
 6. `parse_config()` - 10 edges
-7. `Mod` - 9 edges
-8. `env` - 9 edges
-9. `link_host()` - 9 edges
-10. `serve()` - 9 edges
+7. `serve()` - 9 edges
+8. `Mod` - 9 edges
+9. `env` - 9 edges
+10. `link_host()` - 9 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `Mod` --references--> `State`  [INFERRED]
@@ -75,7 +75,7 @@ Cohesion: 0.20
 Nodes (5): mcstr(), packet(), recv_frame(), send(), varint()
 
 ### Community 7 - "bridge.rs"
-Cohesion: 0.07
+Cohesion: 0.06
 Nodes (16): Bridge, CONNECT_TIMEOUT, describe_connection_error(), forward_stream(), forwards_tcp_bytes_over_websocket_in_both_directions(), live_public_tunnel_answers_a_minecraft_status_ping(), proxy_connection(), read_varint() (+8 more)
 
 ### Community 8 - "build.yml"
@@ -96,7 +96,7 @@ Nodes (22): add_host(), Config, config_keeps_saved_hosts_but_only_links_one(), c
 
 ## Knowledge Gaps
 - **1 isolated node(s):** `mod-mineflared`
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 95 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 96 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **7 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
@@ -109,10 +109,10 @@ _Questions this graph is uniquely positioned to answer:_
 - **What connects `mod-mineflared` to the rest of the system?**
   _1 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `bridge.rs` be split into smaller, more focused modules?**
-  _Cohesion score 0.06648936170212766 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.06462585034013606 - nodes in this community are weakly interconnected._
 - **Why does `Mod` connect `tunnels.rs` to `ui.rs`?**
   _High betweenness centrality (0.033) - this node is a cross-community bridge._
 - **Should `build.yml` be split into smaller, more focused modules?**
   _Cohesion score 0.1 - nodes in this community are weakly interconnected._
 - **Why does `Tunnel` connect `tunnels.rs` to `ui.rs`?**
-  _High betweenness centrality (0.020) - this node is a cross-community bridge._
+  _High betweenness centrality (0.019) - this node is a cross-community bridge._

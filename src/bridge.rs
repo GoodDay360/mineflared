@@ -221,16 +221,14 @@ where
     let download = async {
         while let Some(message) = ws_read.next().await {
             match message.map_err(|error| format!("couldn't receive tunnel data: {error}"))? {
-                Message::Binary(data) => tcp_write
-                    .write_all(&data)
-                    .await
-                    .map_err(|error| format!("couldn't write to local connection: {error}"))?,
-                Message::Text(data) => tcp_write
-                    .write_all(data.as_bytes())
-                    .await
-                    .map_err(|error| format!("couldn't write to local connection: {error}"))?,
                 Message::Close(_) => return Ok::<(), String>(()),
-                Message::Ping(_) | Message::Pong(_) | Message::Frame(_) => {}
+                // Binary and text frames both carry tunnel bytes. Text frames are matched with
+                // `is_text()` so Horizon's API check doesn't mistake them for its `text::Text`.
+                message if message.is_binary() || message.is_text() => tcp_write
+                    .write_all(&message.into_data())
+                    .await
+                    .map_err(|error| format!("couldn't write to local connection: {error}"))?,
+                _ => {}
             }
         }
         Ok(())

@@ -1,7 +1,7 @@
 # Graph Report - mineflared  (2026-12-08)
 
 ## Corpus Check
-- 17 files · ~7,995 words
+- 17 files · ~7,998 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 2 file(s) not represented in the graph (top: (none) 1, .toml 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `7a860adc`
+- Built from commit: `aea99092`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -40,10 +40,10 @@
 4. `row_action_at()` - 12 edges
 5. `key_pressed()` - 10 edges
 6. `parse_config()` - 10 edges
-7. `serve()` - 9 edges
-8. `Mod` - 9 edges
-9. `env` - 9 edges
-10. `link_host()` - 9 edges
+7. `Mod` - 9 edges
+8. `env` - 9 edges
+9. `link_host()` - 9 edges
+10. `serve()` - 9 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `Mod` --references--> `State`  [INFERRED]

@@ -14,7 +14,7 @@ use tokio::{
     sync::oneshot,
 };
 use tokio_tungstenite::{
-    WebSocketStream, connect_async,
+    WebSocketStream, connect_async_with_config,
     tungstenite::{
         Message,
         client::IntoClientRequest,
@@ -168,7 +168,12 @@ async fn proxy_connection(local: tokio::net::TcpStream, host: String) -> Result<
             .map_err(|error| format!("invalid tunnel hostname {host}: {error}"))?,
     );
 
-    let (websocket, _) = tokio::time::timeout(CONNECT_TIMEOUT, connect_async(request))
+    // Minecraft sends many small packets; Nagle's algorithm would hold them back waiting for ACKs.
+    let _ = local.set_nodelay(true);
+    let (websocket, _) = tokio::time::timeout(
+        CONNECT_TIMEOUT,
+        connect_async_with_config(request, None, true),
+    )
         .await
         .map_err(|_| format!("timed out connecting to {host}"))?
         .map_err(|error| describe_connection_error(&host, error))?;
@@ -240,6 +245,7 @@ where
 #[cfg(test)]
 mod tests {
     use super::*;
+    use tokio_tungstenite::connect_async;
     use std::{
         env, io,
         io::{Read, Write},

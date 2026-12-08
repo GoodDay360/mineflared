@@ -1,6 +1,6 @@
 id = "mineflared"
 name = "Mineflared"
-version = "0.1.0"
+version = "0.1.1"
 description = "Join Minecraft servers shared through Cloudflare Tunnels, and share your own world through a free trycloudflare.com tunnel, with no cloudflared download: the tunnel client is built into the mod."
 authors = ["GoodDay360"]
 license = "MIT"
